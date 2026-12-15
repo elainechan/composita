@@ -1,0 +1,43 @@
+{
+ "snapshot_utc": "2026-12-13T23:26:23Z",
+ "source": "OpenRouter public catalogue https://openrouter.ai/api/v1/models (no login)",
+ "use": "PRIMARY price table for the cost analysis (user decision 2026-12-13: most recent prices). Nov 15 snapshot = sensitivity.",
+ "units": "USD per million tokens; reasoning tokens billed as output",
+ "routes": {
+  "openrouter/anthropic/claude-haiku-5.5": {
+   "in_per_m": 0.1,
+   "out_per_m": 0.5,
+   "canonical_slug": "anthropic/claude-haiku-5.5-20261007"
+  },
+  "openrouter/anthropic/claude-opus-5.5": {
+   "in_per_m": 4.0,
+   "out_per_m": 20.0,
+   "canonical_slug": "anthropic/claude-opus-5.5-20260921"
+  },
+  "openrouter/google/gemini-3.8-flash": {
+   "in_per_m": 0.825,
+   "out_per_m": 4.125,
+   "canonical_slug": "google/gemini-3.8-flash-20260902"
+  },
+  "openrouter/google/gemini-4-argon": {
+   "in_per_m": 4.0,
+   "out_per_m": 20.0,
+   "canonical_slug": "google/gemini-4-argon-20261013"
+  },
+  "openrouter/openai/gpt-5.6-luna": {
+   "in_per_m": 0.2,
+   "out_per_m": 1.2,
+   "canonical_slug": "openai/gpt-5.6-luna-20260709"
+  },
+  "openrouter/openai/gpt-5.6-sol": {
+   "in_per_m": 5.5,
+   "out_per_m": 33.0,
+   "canonical_slug": "openai/gpt-5.6-sol-20260709"
+  },
+  "openrouter/openai/gpt-5.6-terra": {
+   "in_per_m": 2.0,
+   "out_per_m": 12.0,
+   "canonical_slug": "openai/gpt-5.6-terra-20260709"
+  }
+ }
+}
