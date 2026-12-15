@@ -6,74 +6,134 @@ single terra,0.825,0.825,0.02166,-0.0473,-0.0767,-0.0188,
 single argon,0.87,0.87,0.01418,0.0,-0.0019,0.0,
 single opus,0.5733,0.8622,0.0301,-0.3015,-0.345,-0.26,
 single sol,0.8767,0.8767,0.03597,0.0,-0.0217,0.0,
-vote haiku k=3,0.8757,,0.00486,0.0371,0.0248,0.0489,
-vote haiku k=5,0.8883,,0.0081,0.0388,0.0192,0.0605,
-vote luna k=3,0.8433,,0.00809,-0.0062,-0.031,0.017,
-vote luna k=5,0.855,,0.01349,-0.0127,-0.0447,0.0184,
-vote flash k=3,0.8698,,0.04008,-0.0068,-0.0363,0.0162,
-vote flash k=5,0.8767,,0.06681,0.0,-0.03,0.0233,
-trio vote,0.884,,0.01768,0.0129,-0.0121,0.0351,
-trio>terra,0.857,,0.03029,-0.0179,-0.0458,0.0052,
-trio>argon,0.8973,,0.02445,0.0242,0.0118,0.0338,
-trio>sol,0.8978,,0.03965,0.0211,0.0025,0.0286,
-frontier vote,0.9133,,0.08025,0.0367,0.0183,0.0483,
-cascade flash>argon k=1 t=1,0.879,,0.01467,0.0089,,,0.078
+vote haiku k=3,0.8683,,0.00486,0.0297,0.0175,0.0411,
+vote haiku k=5,0.8817,,0.0081,0.0322,0.0115,0.0538,
+vote luna k=3,0.8242,,0.00809,-0.0253,-0.0519,-0.0023,
+vote luna k=5,0.835,,0.01349,-0.0327,-0.0638,-0.0023,
+vote flash k=3,0.8448,,0.04008,-0.0318,-0.0628,-0.0058,
+vote flash k=5,0.85,,0.06681,-0.0267,-0.0583,0.0,
+trio vote,0.8689,,0.01768,-0.0022,-0.0269,0.02,
+trio>terra,0.857,,0.03027,-0.0179,-0.0458,0.0052,
+trio>argon,0.8972,,0.02444,0.0241,0.0117,0.0336,
+trio>sol,0.8976,,0.03963,0.0209,0.0023,0.0283,
+frontier vote,0.9033,,0.08025,0.0267,0.0083,0.0367,
+cascade flash>argon k=1 t=1,0.8293,,0.01341,-0.0381,,,0.003
 cascade flash>argon k=1 t=2,0.87,,0.02754,-0.0041,,,1.0
-cascade flash>argon k=2 t=1,0.9032,,0.02979,0.0284,,,0.131
-cascade flash>argon k=2 t=2,0.8983,,0.0308,0.0232,,,0.194
+cascade flash>argon k=2 t=1,0.8703,,0.02992,-0.0045,,,0.142
+cascade flash>argon k=2 t=2,0.8712,,0.03002,-0.0037,,,0.148
 cascade flash>argon k=2 t=3,0.87,,0.0409,-0.0067,,,1.0
-cascade flash>argon k=3 t=1,0.894,,0.04124,0.0173,,,0.054
-cascade flash>argon k=3 t=2,0.8937,,0.04193,0.017,,,0.087
-cascade flash>argon k=3 t=3,0.9007,,0.04527,0.024,,,0.247
+cascade flash>argon k=3 t=1,0.8515,,0.04071,-0.0252,,,0.021
+cascade flash>argon k=3 t=2,0.8515,,0.04071,-0.0252,,,0.021
+cascade flash>argon k=3 t=3,0.881,,0.04471,0.0043,,,0.212
 cascade flash>argon k=3 t=4,0.87,,0.05426,-0.0067,,,1.0
-cascade flash>argon k=4 t=1,0.905,,0.05489,0.0283,,,0.073
-cascade flash>argon k=4 t=2,0.9057,,0.05538,0.029,,,0.092
-cascade flash>argon k=4 t=3,0.9017,,0.05668,0.025,,,0.145
-cascade flash>argon k=4 t=4,0.9003,,0.05928,0.0237,,,0.281
+cascade flash>argon k=4 t=1,0.864,,0.05464,-0.0127,,,0.059
+cascade flash>argon k=4 t=2,0.864,,0.05464,-0.0127,,,0.059
+cascade flash>argon k=4 t=3,0.873,,0.05578,-0.0037,,,0.097
+cascade flash>argon k=4 t=4,0.8837,,0.05883,0.007,,,0.25
 cascade flash>argon k=4 t=5,0.87,,0.06762,-0.0067,,,1.0
-cascade flash>argon k=5 t=1,0.905,,0.06803,0.0283,,,0.055
-cascade flash>argon k=5 t=2,0.905,,0.06835,0.0283,,,0.067
-cascade flash>argon k=5 t=3,0.9017,,0.06873,0.025,,,0.085
-cascade flash>argon k=5 t=4,0.9017,,0.07092,0.025,,,0.185
-cascade flash>argon k=5 t=5,0.9,,0.07308,0.0233,,,0.305
+cascade flash>argon k=5 t=1,0.8617,,0.06741,-0.015,,,0.02
+cascade flash>argon k=5 t=2,0.8617,,0.06741,-0.015,,,0.02
+cascade flash>argon k=5 t=3,0.865,,0.06755,-0.0117,,,0.025
+cascade flash>argon k=5 t=4,0.8783,,0.07021,0.0017,,,0.145
+cascade flash>argon k=5 t=5,0.885,,0.07269,0.0083,,,0.277
 cascade flash>argon k=5 t=6,0.87,,0.08098,-0.0067,,,1.0
-cascade luna>terra k=1 t=1,0.8137,,0.00448,-0.0237,,,0.039
+cascade luna>terra k=1 t=1,0.796,,0.0027,-0.0353,,,0.0
 cascade luna>terra k=1 t=2,0.825,,0.02436,-0.0481,,,1.0
-cascade luna>terra k=2 t=1,0.8512,,0.01207,-0.0117,,,0.178
-cascade luna>terra k=2 t=2,0.8415,,0.01436,-0.0286,,,0.227
+cascade luna>terra k=2 t=1,0.8353,,0.01371,-0.0331,,,0.213
+cascade luna>terra k=2 t=2,0.8353,,0.01371,-0.0331,,,0.213
 cascade luna>terra k=2 t=3,0.825,,0.02706,-0.0489,,,1.0
-cascade luna>terra k=3 t=1,0.8465,,0.01124,-0.0136,,,0.063
-cascade luna>terra k=3 t=2,0.8405,,0.01218,-0.0228,,,0.084
-cascade luna>terra k=3 t=3,0.842,,0.01949,-0.0296,,,0.299
+cascade luna>terra k=3 t=1,0.828,,0.01091,-0.031,,,0.055
+cascade luna>terra k=3 t=2,0.828,,0.01091,-0.031,,,0.055
+cascade luna>terra k=3 t=3,0.839,,0.01916,-0.0325,,,0.291
 cascade luna>terra k=3 t=4,0.825,,0.02975,-0.0498,,,1.0
-cascade luna>terra k=4 t=1,0.8527,,0.01324,-0.0142,,,0.067
-cascade luna>terra k=4 t=2,0.8493,,0.01386,-0.0196,,,0.08
-cascade luna>terra k=4 t=3,0.848,,0.01845,-0.0233,,,0.176
-cascade luna>terra k=4 t=4,0.84,,0.02343,-0.0328,,,0.34
+cascade luna>terra k=4 t=1,0.835,,0.01299,-0.031,,,0.067
+cascade luna>terra k=4 t=2,0.835,,0.01299,-0.031,,,0.067
+cascade luna>terra k=4 t=3,0.84,,0.01766,-0.0311,,,0.158
+cascade luna>terra k=4 t=4,0.8387,,0.02326,-0.0341,,,0.336
 cascade luna>terra k=4 t=5,0.825,,0.03245,-0.0506,,,1.0
-cascade luna>terra k=5 t=1,0.8467,,0.01615,-0.0239,,,0.048
-cascade luna>terra k=5 t=2,0.845,,0.01671,-0.0258,,,0.06
-cascade luna>terra k=5 t=3,0.84,,0.01805,-0.0312,,,0.092
-cascade luna>terra k=5 t=4,0.8533,,0.02321,-0.0194,,,0.232
-cascade luna>terra k=5 t=5,0.8367,,0.02686,-0.0372,,,0.367
+cascade luna>terra k=5 t=1,0.8267,,0.01599,-0.0439,,,0.048
+cascade luna>terra k=5 t=2,0.8267,,0.01599,-0.0439,,,0.048
+cascade luna>terra k=5 t=3,0.83,,0.017,-0.0409,,,0.068
+cascade luna>terra k=5 t=4,0.8467,,0.02259,-0.0259,,,0.218
+cascade luna>terra k=5 t=5,0.8367,,0.0268,-0.0372,,,0.365
 cascade luna>terra k=5 t=6,0.825,,0.03515,-0.0514,,,1.0
-cascade haiku>opus k=1 t=1,0.8673,,0.00666,0.0227,,,0.074
+cascade haiku>opus k=1 t=1,0.8487,,0.00563,0.0075,,,0.051
 cascade haiku>opus k=1 t=2,0.5733,,0.03172,-0.302,,,1.0
-cascade haiku>opus k=2 t=1,0.8727,,0.00968,0.0178,,,0.121
-cascade haiku>opus k=2 t=2,0.863,,0.0137,-0.0054,,,0.188
+cascade haiku>opus k=2 t=1,0.8603,,0.00996,0.0045,,,0.127
+cascade haiku>opus k=2 t=2,0.853,,0.01317,-0.0136,,,0.176
 cascade haiku>opus k=2 t=3,0.5733,,0.03334,-0.3025,,,1.0
-cascade haiku>opus k=3 t=1,0.8838,,0.00848,0.033,,,0.054
-cascade haiku>opus k=3 t=2,0.881,,0.01123,0.0209,,,0.09
-cascade haiku>opus k=3 t=3,0.854,,0.01737,-0.017,,,0.237
+cascade haiku>opus k=3 t=1,0.8702,,0.00824,0.0202,,,0.047
+cascade haiku>opus k=3 t=2,0.8663,,0.01049,0.0088,,,0.073
+cascade haiku>opus k=3 t=3,0.8463,,0.01695,-0.0245,,,0.227
 cascade haiku>opus k=3 t=4,0.5733,,0.03496,-0.303,,,1.0
-cascade haiku>opus k=4 t=1,0.89,,0.01,0.0341,,,0.067
-cascade haiku>opus k=4 t=2,0.888,,0.01203,0.0252,,,0.088
-cascade haiku>opus k=4 t=3,0.875,,0.01549,0.0046,,,0.149
-cascade haiku>opus k=4 t=4,0.847,,0.02015,-0.0248,,,0.266
+cascade haiku>opus k=4 t=1,0.876,,0.00969,0.0211,,,0.063
+cascade haiku>opus k=4 t=2,0.874,,0.01152,0.013,,,0.079
+cascade haiku>opus k=4 t=3,0.8653,,0.01498,-0.0049,,,0.137
+cascade haiku>opus k=4 t=4,0.84,,0.01976,-0.0317,,,0.257
 cascade haiku>opus k=4 t=5,0.5733,,0.03658,-0.3033,,,1.0
-cascade haiku>opus k=5 t=1,0.895,,0.0107,0.0367,,,0.035
-cascade haiku>opus k=5 t=2,0.8917,,0.01267,0.0267,,,0.052
-cascade haiku>opus k=5 t=3,0.885,,0.01484,0.0148,,,0.097
-cascade haiku>opus k=5 t=4,0.8683,,0.01863,-0.003,,,0.183
-cascade haiku>opus k=5 t=5,0.8417,,0.02256,-0.0309,,,0.287
+cascade haiku>opus k=5 t=1,0.8883,,0.01077,0.0298,,,0.035
+cascade haiku>opus k=5 t=2,0.885,,0.01257,0.0204,,,0.048
+cascade haiku>opus k=5 t=3,0.8733,,0.01423,0.0033,,,0.083
+cascade haiku>opus k=5 t=4,0.86,,0.01818,-0.0112,,,0.173
+cascade haiku>opus k=5 t=5,0.835,,0.02218,-0.0374,,,0.278
 cascade haiku>opus k=5 t=6,0.5733,,0.0382,-0.3033,,,1.0
+cascade2 flash>argon k=1 t=1,0.879,,0.01467,0.0089,,,0.078
+cascade2 flash>argon k=1 t=2,0.87,,0.02754,-0.0041,,,1.0
+cascade2 flash>argon k=2 t=1,0.8985,,0.03072,0.0234,,,0.189
+cascade2 flash>argon k=2 t=2,0.8983,,0.0308,0.0232,,,0.194
+cascade2 flash>argon k=2 t=3,0.87,,0.0409,-0.0067,,,1.0
+cascade2 flash>argon k=3 t=1,0.8937,,0.04193,0.017,,,0.087
+cascade2 flash>argon k=3 t=2,0.8937,,0.04193,0.017,,,0.087
+cascade2 flash>argon k=3 t=3,0.9007,,0.04527,0.024,,,0.247
+cascade2 flash>argon k=3 t=4,0.87,,0.05426,-0.0067,,,1.0
+cascade2 flash>argon k=4 t=1,0.9007,,0.05578,0.024,,,0.118
+cascade2 flash>argon k=4 t=2,0.9007,,0.05578,0.024,,,0.118
+cascade2 flash>argon k=4 t=3,0.9017,,0.05668,0.025,,,0.145
+cascade2 flash>argon k=4 t=4,0.9003,,0.05928,0.0237,,,0.281
+cascade2 flash>argon k=4 t=5,0.87,,0.06762,-0.0067,,,1.0
+cascade2 flash>argon k=5 t=1,0.9017,,0.06868,0.025,,,0.083
+cascade2 flash>argon k=5 t=2,0.9017,,0.06868,0.025,,,0.083
+cascade2 flash>argon k=5 t=3,0.9017,,0.06873,0.025,,,0.085
+cascade2 flash>argon k=5 t=4,0.9017,,0.07092,0.025,,,0.185
+cascade2 flash>argon k=5 t=5,0.9,,0.07308,0.0233,,,0.305
+cascade2 flash>argon k=5 t=6,0.87,,0.08098,-0.0067,,,1.0
+cascade2 luna>terra k=1 t=1,0.8137,,0.00448,-0.0237,,,0.039
+cascade2 luna>terra k=1 t=2,0.825,,0.02436,-0.0481,,,1.0
+cascade2 luna>terra k=2 t=1,0.8415,,0.01436,-0.0286,,,0.227
+cascade2 luna>terra k=2 t=2,0.8415,,0.01436,-0.0286,,,0.227
+cascade2 luna>terra k=2 t=3,0.825,,0.02706,-0.0489,,,1.0
+cascade2 luna>terra k=3 t=1,0.8405,,0.01218,-0.0228,,,0.084
+cascade2 luna>terra k=3 t=2,0.8405,,0.01218,-0.0228,,,0.084
+cascade2 luna>terra k=3 t=3,0.842,,0.01949,-0.0296,,,0.299
+cascade2 luna>terra k=3 t=4,0.825,,0.02975,-0.0498,,,1.0
+cascade2 luna>terra k=4 t=1,0.8447,,0.0143,-0.0254,,,0.093
+cascade2 luna>terra k=4 t=2,0.8447,,0.0143,-0.0254,,,0.093
+cascade2 luna>terra k=4 t=3,0.848,,0.01845,-0.0233,,,0.176
+cascade2 luna>terra k=4 t=4,0.84,,0.02343,-0.0328,,,0.34
+cascade2 luna>terra k=4 t=5,0.825,,0.03245,-0.0506,,,1.0
+cascade2 luna>terra k=5 t=1,0.8383,,0.01737,-0.0326,,,0.077
+cascade2 luna>terra k=5 t=2,0.8383,,0.01737,-0.0326,,,0.077
+cascade2 luna>terra k=5 t=3,0.84,,0.01805,-0.0312,,,0.092
+cascade2 luna>terra k=5 t=4,0.8533,,0.02321,-0.0194,,,0.232
+cascade2 luna>terra k=5 t=5,0.8367,,0.02686,-0.0372,,,0.367
+cascade2 luna>terra k=5 t=6,0.825,,0.03515,-0.0514,,,1.0
+cascade2 haiku>opus k=1 t=1,0.8673,,0.00666,0.0227,,,0.074
+cascade2 haiku>opus k=1 t=2,0.5733,,0.03172,-0.302,,,1.0
+cascade2 haiku>opus k=2 t=1,0.872,,0.01059,0.0141,,,0.141
+cascade2 haiku>opus k=2 t=2,0.863,,0.0137,-0.0054,,,0.188
+cascade2 haiku>opus k=2 t=3,0.5733,,0.03334,-0.3025,,,1.0
+cascade2 haiku>opus k=3 t=1,0.8848,,0.00898,0.0323,,,0.064
+cascade2 haiku>opus k=3 t=2,0.881,,0.01123,0.0209,,,0.09
+cascade2 haiku>opus k=3 t=3,0.854,,0.01737,-0.017,,,0.237
+cascade2 haiku>opus k=3 t=4,0.5733,,0.03496,-0.303,,,1.0
+cascade2 haiku>opus k=4 t=1,0.89,,0.01044,0.0326,,,0.078
+cascade2 haiku>opus k=4 t=2,0.888,,0.01226,0.0245,,,0.094
+cascade2 haiku>opus k=4 t=3,0.875,,0.01549,0.0046,,,0.149
+cascade2 haiku>opus k=4 t=4,0.847,,0.02015,-0.0248,,,0.266
+cascade2 haiku>opus k=4 t=5,0.5733,,0.03658,-0.3033,,,1.0
+cascade2 haiku>opus k=5 t=1,0.9,,0.01138,0.0394,,,0.048
+cascade2 haiku>opus k=5 t=2,0.8967,,0.01319,0.03,,,0.062
+cascade2 haiku>opus k=5 t=3,0.885,,0.01484,0.0148,,,0.097
+cascade2 haiku>opus k=5 t=4,0.8683,,0.01863,-0.003,,,0.183
+cascade2 haiku>opus k=5 t=5,0.8417,,0.02256,-0.0309,,,0.287
+cascade2 haiku>opus k=5 t=6,0.5733,,0.0382,-0.3033,,,1.0

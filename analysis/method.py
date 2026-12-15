@@ -2,7 +2,8 @@
 
 Cost = tokens x one price table (default configs/prices_2026-12-13.json, the most recent;
 billed costs mix two price levels for argon and sol). Accuracy = correct / 600: a refusal,
-"insufficient information" or failed call is not a correct answer. Single-model accuracy
+"insufficient information" or failed call is not a correct answer. In votes, "insufficient
+information" is a letter like any other (as in SF's Fusion vote); only failed calls abstain. Single-model accuracy
 excluding refusals is also reported.
 
 Methods
@@ -11,6 +12,11 @@ Methods
 - cascade: k cheap samples; answer if the top letter holds >= t of the k votes (no tie),
   else ask the expensive model. Thresholds picked on the select half of each held-out split
   (cheapest t whose select accuracy >= the expensive model's), scored on the report half.
+- cascade v2 (cost-aware): also escalate when the top letter is the "Insufficient information"
+  option (every SeqQA case has one, never correct; visible in the question, and identical to
+  verdict N: checked 0 mismatches over 11,400 rows). (k, t) are picked jointly on the select
+  half to maximise gain over the single-model frontier (which prices in cost), scored on the
+  report half against the report half's frontier.
 - trio: plurality of flash, luna, haiku (1 sample each, mean over all 125 seed combos);
   tie -> flash. trio>X: trio, and on any disagreement ask model X.
 - frontier vote: sol, argon, opus; tie -> sol.
@@ -47,7 +53,8 @@ def prices(path: Path) -> dict:
 
 
 def load(price: dict):
-    """S[model][seed][case] = (letter or None, correct, cost). truth[case][letter] = bool."""
+    """S[model][seed][case] = (letter or None, correct, cost, picked "insufficient information").
+    truth[case][letter] = bool."""
     S = defaultdict(lambda: defaultdict(dict))
     truth = defaultdict(dict)
     refused = defaultdict(set)
@@ -56,12 +63,13 @@ def load(price: dict):
         p = price[m]
         cost = (int(r["tokens_in"]) * p["in_per_m"] + int(r["tokens_out"]) * p["out_per_m"]) / 1e6
         c = int(r["case_id"])
-        letter = r["answer"] if r["verdict"] in ("C", "I") else None   # N / failed = abstain
+        # N = picked the "Insufficient information" option: a wrong vote, not an abstention
+        letter = (r["answer"] or None) if r["verdict"] in ("C", "I", "N") else None   # failed = abstain
         if letter:
             truth[c][letter] = r["verdict"] == "C"
         if r["refused"] == "1":
             refused[(m, r["seed"])].add(c)
-        S[m][r["seed"]][c] = (letter, r["correct"] == "1", cost)
+        S[m][r["seed"]][c] = (letter, r["correct"] == "1", cost, r["verdict"] == "N")
     return S, truth, refused
 
 
@@ -102,8 +110,9 @@ def vote(S, truth, m, k) -> Outcomes:
     return Outcomes(acc, cost)
 
 
-def cascade(S, truth, cheap, exp, k, t) -> Outcomes:
-    """t = minimum votes for the top letter to answer without escalating (k+1 = always ask)."""
+def cascade(S, truth, cheap, exp, k, t, ii: bool = False) -> Outcomes:
+    """t = minimum votes for the top letter to answer without escalating (k+1 = always ask).
+    ii: also escalate when the top letter is the "Insufficient information" option (v2)."""
     e = S[exp]["0"]
     acc, cost, esc = defaultdict(float), defaultdict(float), defaultdict(float)
     subsets = list(itertools.combinations(sorted(S[cheap]), k))
@@ -111,7 +120,8 @@ def cascade(S, truth, cheap, exp, k, t) -> Outcomes:
         for c in CASES:
             letter, n, tie = plural([S[cheap][s][c][0] for s in sub])
             spend = sum(S[cheap][s][c][2] for s in sub)
-            if n >= t and not tie and letter:
+            top_ii = ii and any(S[cheap][s][c][0] == letter and S[cheap][s][c][3] for s in sub)
+            if n >= t and not tie and letter and not top_ii:
                 ok = truth[c].get(letter, False)
             else:
                 ok, spend = e[c][1], spend + e[c][2]
@@ -195,11 +205,12 @@ def main() -> int:
     for x in ("terra", "argon", "sol"):
         methods[f"trio>{x}"] = trio(S, truth, x)
     methods["frontier vote"] = frontier_vote(S, truth)
-    casc = {}
+    casc, casc2 = {}, {}
     for cheap, exp in PAIRS:
         for k in range(1, 6):
             for t in range(1, k + 2):
                 casc[(cheap, exp, k, t)] = cascade(S, truth, cheap, exp, k, t)
+                casc2[(cheap, exp, k, t)] = cascade(S, truth, cheap, exp, k, t, ii=True)
 
     singles = [methods[f"single {m}"].on(CASES)[::-1] for m in ("haiku", "luna", "flash", "terra", "argon", "opus", "sol")]
     H = hull(singles)
@@ -233,6 +244,42 @@ def main() -> int:
                          "escalation_rate": round(st.mean(r[4] for r in rows), 3),
                          "t_mode": Counter(r[5] for r in rows).most_common(1)[0][0]})
 
+    # held-out cascades v2: (k, t) chosen on the select half by gain over the frontier
+    SINGLES = ("haiku", "luna", "flash", "terra", "argon", "opus", "sol")
+    held2 = []
+    for cheap, exp in PAIRS:
+        rows = []
+        for sel in sp:
+            sel = set(sel)
+            rep = [c for c in CASES if c not in sel]
+            hs = hull([methods[f"single {m}"].on(sel)[::-1] for m in SINGLES])
+            hr = hull([methods[f"single {m}"].on(rep)[::-1] for m in SINGLES])
+
+            def gain(key, ids, h):
+                a, cst = casc2[key].on(ids)
+                g = a - hull_acc(h, cst)
+                return g if g == g else -1.0   # cheaper than the frontier's start: not comparable
+
+            key = max((kk for kk in casc2 if kk[:2] == (cheap, exp)), key=lambda kk: gain(kk, sel, hs))
+            ra, rc = casc2[key].on(rep)
+            ea, ec = methods[f"single {exp}"].on(rep)
+            re_ = sum(casc2[key].esc.get(c, 0) for c in rep) / len(rep)
+            rows.append((ra, rc, ea, ec, re_, key[2:], gain(key, rep, hr)))
+        q = lambda xs, p: sorted(xs)[int(p * (len(xs) - 1))]
+        d = [r[0] - r[2] for r in rows]
+        g = [r[6] for r in rows]
+        held2.append({"pair": f"{cheap}>{exp}",
+                      "kt_mode": "k=%d t=%d" % Counter(r[5] for r in rows).most_common(1)[0][0],
+                      "acc": round(st.mean(r[0] for r in rows), 4),
+                      "acc_expensive": round(st.mean(r[2] for r in rows), 4),
+                      "acc_diff": round(st.mean(d), 4), "acc_diff_p2.5": round(q(d, .025), 4),
+                      "acc_diff_p97.5": round(q(d, .975), 4),
+                      "gain_over_frontier": round(st.mean(g), 4), "gain_p2.5": round(q(g, .025), 4),
+                      "gain_p97.5": round(q(g, .975), 4),
+                      "cost_per_q": round(st.mean(r[1] for r in rows), 5),
+                      "cost_vs_expensive": round(st.mean(r[1] / r[3] for r in rows), 3),
+                      "escalation_rate": round(st.mean(r[4] for r in rows), 3)})
+
     # bootstrap gain over the single-model frontier (full 600, case resampling)
     rng = random.Random(20261213)
     names = list(methods)
@@ -258,17 +305,19 @@ def main() -> int:
             ref = st.mean(len(refused[(m, s)]) for s in S[m])
             row["acc_excl_refusals"] = round(acc * 600 / (600 - ref), 4)
         pts.append(row)
-    for (cheap, exp, k, t), oc in casc.items():
-        acc, cst = oc.on(CASES)
-        h = hull_acc(H, cst)
-        pts.append({"method": f"cascade {cheap}>{exp} k={k} t={t}", "acc": round(acc, 4),
-                    "cost_per_q": round(cst, 5),
-                    "gain_over_frontier": round(acc - h, 4) if h == h else "",
-                    "escalation_rate": round(sum(oc.esc.values()) / 600, 3)})
+    for tag, cc in (("cascade", casc), ("cascade2", casc2)):
+        for (cheap, exp, k, t), oc in cc.items():
+            acc, cst = oc.on(CASES)
+            h = hull_acc(H, cst)
+            pts.append({"method": f"{tag} {cheap}>{exp} k={k} t={t}", "acc": round(acc, 4),
+                        "cost_per_q": round(cst, 5),
+                        "gain_over_frontier": round(acc - h, 4) if h == h else "",
+                        "escalation_rate": round(sum(oc.esc.values()) / 600, 3)})
     fields = ["method", "acc", "acc_excl_refusals", "cost_per_q", "gain_over_frontier",
               "gain_p2.5", "gain_p97.5", "escalation_rate"]
     for path, rows, fl in ((o.out.with_name(o.out.name + "_points.csv"), pts, fields),
-                           (o.out.with_name(o.out.name + "_cascades_heldout.csv"), held, list(held[0]))):
+                           (o.out.with_name(o.out.name + "_cascades_heldout.csv"), held, list(held[0])),
+                           (o.out.with_name(o.out.name + "_cascades_v2_heldout.csv"), held2, list(held2[0]))):
         with path.open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=fl, lineterminator="\n", restval="")
             w.writeheader()
@@ -287,6 +336,14 @@ def main() -> int:
         print(f"{h['pair']:13} {h['k']} {h['acc']:.3f} {h['acc_expensive']:.3f} {h['acc_diff']:+.3f} "
               f"[{h['acc_diff_p2.5']:+.3f},{h['acc_diff_p97.5']:+.3f}]  {h['cost_vs_expensive']:.2f}  "
               f"{h['escalation_rate']:.2f} {h['t_mode']}")
+    print(f"\nheld-out cascades v2 ((k, t) picked on select half by gain over the frontier;"
+          f" also escalate on 'Insufficient information')")
+    print(f"{'pair':13} {'k,t':9} acc   vs exp  diff [2.5,97.5]      gain [2.5,97.5]      cost/exp esc")
+    for h in held2:
+        print(f"{h['pair']:13} {h['kt_mode']:9} {h['acc']:.3f} {h['acc_expensive']:.3f} {h['acc_diff']:+.3f} "
+              f"[{h['acc_diff_p2.5']:+.3f},{h['acc_diff_p97.5']:+.3f}]  {h['gain_over_frontier']:+.3f} "
+              f"[{h['gain_p2.5']:+.3f},{h['gain_p97.5']:+.3f}]  {h['cost_vs_expensive']:.2f}  "
+              f"{h['escalation_rate']:.2f}")
     return 0
 
 
