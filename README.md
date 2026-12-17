@@ -7,6 +7,7 @@ OpenMined Ensembles & Routing grant project.
 - configs/: model lists, price snapshots, case-ID splits
 - exports/: report JSON exported from ScreamingFace
 - analysis/: hull, cascade and ensemble analysis
+- docs/: write-ups (Week 6: `docs/week6_method_v1.md`)
 
 ## Usage
 
