@@ -1,0 +1,50 @@
+wrote /Users/augustus/Codebase/OSS/OPENMINED/composita/results/method_v1_points.csv
+wrote /Users/augustus/Codebase/OSS/OPENMINED/composita/results/method_v1_cascades_heldout.csv
+wrote /Users/augustus/Codebase/OSS/OPENMINED/composita/results/method_v1_cascades_v2_heldout.csv
+
+prices: prices_2026-12-13.json
+single-model frontier: $0.0016->0.828, $0.0284->0.870, $0.0530->0.877
+
+method                        acc      $/q    gain vs frontier [95% CI]
+single haiku                0.828   0.0016       0.0 [0.0, 0.0]
+single luna                 0.796   0.0027   -0.0334 [-0.0578, -0.011]
+single flash                0.827   0.0134   -0.0193 [-0.0404, 0.0]
+single terra                0.825   0.0217   -0.0344 [-0.0625, -0.0077]
+single argon                0.870   0.0284       0.0 [-0.0088, 0.0]
+single opus                 0.573   0.0301   -0.2971 [-0.3386, -0.2524]
+single sol                  0.877   0.0530       0.0 [-0.0217, 0.0]
+vote haiku k=3              0.868   0.0049    0.0355 [0.0253, 0.0453]
+vote haiku k=5              0.882   0.0081    0.0437 [0.0271, 0.0601]
+vote luna k=3               0.824   0.0081   -0.0137 [-0.0397, 0.0097]
+vote luna k=5               0.835   0.0135   -0.0115 [-0.0407, 0.0138]
+vote flash k=3              0.845   0.0401   -0.0283 [-0.0557, -0.0042]
+vote flash k=5              0.850   0.0668   -0.0267 [-0.0583, 0.0]
+trio vote                   0.869   0.0177    0.0158 [-0.0017, 0.0318]
+trio>terra                  0.857   0.0303   -0.0135 [-0.0406, 0.0118]
+trio>argon                  0.897   0.0312    0.0264 [0.0153, 0.0364]
+trio>sol                    0.898   0.0503    0.0217 [0.0023, 0.0292]
+frontier vote               0.903   0.1115    0.0267 [0.0083, 0.0367]
+
+held-out cascades (threshold picked on select half; report half; 1000 splits)
+pair          k  acc   vs exp  diff [2.5,97.5]      cost/exp esc  t
+flash>argon   1 0.870 0.870 -0.000 [+0.000,+0.000]  1.47  1.00 2
+flash>argon   2 0.866 0.870 -0.004 [-0.021,+0.001]  1.49  0.50 1
+flash>argon   3 0.874 0.870 +0.004 [-0.045,+0.020]  1.80  0.30 3
+flash>argon   4 0.869 0.870 -0.001 [-0.031,+0.026]  2.13  0.18 1
+flash>argon   5 0.868 0.870 -0.002 [-0.037,+0.027]  2.56  0.13 4
+luna>terra    1 0.824 0.825 -0.001 [+0.000,+0.000]  1.10  0.98 2
+luna>terra    2 0.832 0.825 +0.007 [-0.007,+0.019]  0.71  0.31 1
+luna>terra    3 0.829 0.825 +0.004 [-0.024,+0.026]  0.68  0.18 1
+luna>terra    4 0.833 0.825 +0.008 [-0.018,+0.027]  0.68  0.11 1
+luna>terra    5 0.830 0.825 +0.005 [-0.027,+0.040]  0.84  0.11 1
+haiku>opus    1 0.848 0.573 +0.275 [+0.232,+0.315]  0.19  0.05 1
+haiku>opus    2 0.860 0.573 +0.287 [+0.248,+0.325]  0.33  0.13 1
+haiku>opus    3 0.870 0.573 +0.297 [+0.254,+0.337]  0.27  0.05 1
+haiku>opus    4 0.876 0.573 +0.303 [+0.259,+0.343]  0.32  0.06 1
+haiku>opus    5 0.888 0.573 +0.315 [+0.273,+0.353]  0.36  0.04 1
+
+held-out cascades v2 ((k, t) picked on select half by gain over the frontier; also escalate on 'Insufficient information')
+pair          k,t       acc   vs exp  diff [2.5,97.5]      gain [2.5,97.5]      cost/exp esc
+flash>argon   k=1 t=1   0.887 0.870 +0.017 [-0.011,+0.040]  +0.018 [-0.007,+0.038]  1.49  0.14
+luna>terra    k=4 t=1   0.841 0.825 +0.016 [-0.010,+0.039]  -0.010 [-0.037,+0.014]  0.72  0.13
+haiku>opus    k=5 t=1   0.899 0.573 +0.326 [+0.283,+0.363]  +0.055 [+0.035,+0.072]  0.38  0.05

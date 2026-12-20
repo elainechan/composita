@@ -1,0 +1,4 @@
+pair,kt_mode,acc,acc_expensive,acc_diff,acc_diff_p2.5,acc_diff_p97.5,gain_over_frontier,gain_p2.5,gain_p97.5,cost_per_q,cost_vs_expensive,escalation_rate
+flash>argon,k=5 t=1,0.8937,0.8702,0.0235,-0.0093,0.0433,0.0143,-0.0109,0.0333,0.05938,4.193,0.166
+luna>terra,k=5 t=4,0.8344,0.825,0.0093,-0.0333,0.0433,-0.0295,-0.057,-0.0046,0.01489,0.687,0.135
+haiku>opus,k=5 t=1,0.8964,0.573,0.3233,0.2833,0.3633,0.0361,0.0085,0.0561,0.01119,0.371,0.052
