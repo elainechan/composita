@@ -1,6 +1,6 @@
 # Does Composition Pay? Week 6: first iteration of the method
 
-*composita, OpenMined Ensembles & Routing grant. Draft, 2026-12-16.*
+*composita, OpenMined Ensembles & Routing grant. Draft, 2026-12-16; leaderboard run added 2026-12-21.*
 
 ## Summary
 
@@ -10,7 +10,9 @@ The answer for this benchmark is **yes, for some compositions**:
 
 - **haiku answering 5 times and voting** reaches 0.882 at $0.0081 per question. It beats
   every single model, including sol (0.877 at $0.053), at about 1/6 of sol's cost. Gain over
-  the single-model frontier: +4.4 points, 95% CI [+2.7, +6.0].
+  the single-model frontier: +4.4 points, 95% CI [+2.7, +6.0]. A fresh 600-question run on
+  the SF leaderboard scored lower, 0.863 at $0.0101 (+2.2 [+0.2, +4.2]), so +4.4 is optimistic;
+  see [Leaderboard run](#leaderboard-run-haiku-vote-5).
 - **haiku → opus cascade** (haiku answers 5 times; opus is asked only when haiku's top answer
   is "Insufficient information" or its samples tie): 0.899 at $0.011 per question on held-out
   questions, +5.5 points over the frontier [+3.5, +7.2]. Opus sees about 5% of the questions.
@@ -147,6 +149,39 @@ Fusion, scored 0.8633. Rebuilding SF's vote from that run's member outputs repro
 (same answer on 600/600). The offline trio vote averages 0.869 over 125 seed combinations
 (range 0.850–0.893); the leaderboard run is one draw from that spread.
 
+## Leaderboard run: haiku vote ×5
+
+We submitted haiku vote ×5 to the SF leaderboard as an SF Fusion: five optional haiku calls,
+majority vote, quorum 1, the same answer extraction and tie-break as the Week 2 entry. It is a
+new paid run ($6.05; cache off, capture on), not a replay of the study samples.
+
+| | accuracy | $/question | gain, Dec 13 prices | gain, Nov 15 prices |
+|---|---|---|---|---|
+| offline (study samples) | 0.882 | 0.0081 | +4.4 [+2.7, +6.0] | +3.2 [+1.1, +5.4] |
+| leaderboard run | 0.863 (518/600) | 0.0101 | +2.2 [+0.2, +4.2] | +0.7 [−1.8, +3.2] |
+
+Score id `30eac197-a0a9-4348-9125-e5155b18061a`, verified by ScreamingFace; rank 5 of 6 on
+the board on 2026-12-21. It ties the Week 2 trio on score (by coincidence) at 40% less cost.
+
+- **Lower than offline.** The offline 0.882 is one vote over one set of 5 samples; the
+  leaderboard run is a second, independent set. The gap is 11 questions. Resampling the study
+  samples puts the run-to-run SD of a 5-vote at roughly 0.7 points, so the gap is about 1.8 SD
+  of the difference: an unlucky draw is plausible, but we treat +4.4 as optimistic.
+- **More expensive than offline.** The run used 11.3M output tokens (10.3M reasoning), about
+  25% more per question than the study samples, at the same model version. Its cost is
+  priced from the run's own tokens at each price table.
+- **Price-sensitive.** At Dec 13 prices the run beats the frontier; at Nov 15 prices, when the
+  other models were cheaper, the gain's CI includes 0. A single leaderboard run is weaker
+  evidence than the offline analysis, and it says the haiku vote's advantage is modest.
+- **7 questions failed** with `quorum_not_met` (all 5 calls failed; SF does not report why per call);
+  they count as not correct.
+- **Recovered report.** The run finished on the engine, but SDK 0.1.12 crashed decoding it
+  because it does not declare the engine's `quorum_not_met` failure code (SDK 0.1.22 does).
+  We decoded the locally saved result with that code added (`baseline.py`); scores are SF's.
+  The model version was checked before and after the run, with no change. Pinned cache
+  `a833cdf8-fd2f-4026-a937-62683e764de7`; export hashes in
+  `results/exports_sha256_2026-12-20.txt`.
+
 ## Opus refusals
 
 Opus refused 201 of 600 questions: the provider returned an empty answer with
@@ -205,8 +240,8 @@ Opus alone, though, cannot be used on this benchmark without a fallback.
 - Latency of each composition (Week 8): votes and cascades add wall-clock time.
 - Try haiku as the cheap model with other expensive models (haiku → argon, haiku → sol),
   flagged as exploratory.
-- Optionally submit the best composition (haiku vote ×5 or haiku → opus) to the SF leaderboard,
-  which needs a new paid run.
+- A haiku → opus entry on the leaderboard only makes sense once SF's Gate can skip the
+  fallback; today the fallback runs on every question, so the entry would show no savings.
 
 ## Reproduce (free, offline)
 
@@ -215,6 +250,7 @@ Opus alone, though, cannot be used on this benchmark without a fallback.
 .venv/bin/python analysis/method.py                                 # Dec 13 prices
 .venv/bin/python analysis/method.py --prices configs/prices_2026-11-15.json --out results/method_v1_nov15prices
 .venv/bin/python analysis/trio_check.py                             # leaderboard trio check
+.venv/bin/python analysis/leaderboard_check.py                       # leaderboard haiku vote x5
 .venv/bin/python analysis/plot.py                                   # needs matplotlib
 .venv/bin/python analysis/tables.py
 ```
