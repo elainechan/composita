@@ -2,7 +2,7 @@
 
 *composita, OpenMined Ensembles & Routing grant. Written 2026-12-22, before any MMLU-Pro
 answer has been collected. The git commit that adds this file is its timestamp; amended
-2026-12-23, still before any MMLU-Pro data (see Amendments before data).*
+2026-12-22, still before any MMLU-Pro data (see Amendments before data).*
 
 ## Why
 
@@ -129,7 +129,7 @@ haiku → argon, per-subject results, refusal analysis, latency.
 
 ## Amendments before data
 
-- **2026-12-23** (before any MMLU-Pro answer): secondary family cut from 7 to 5 tests
+- **2026-12-22** (before any MMLU-Pro answer): secondary family cut from 7 to 5 tests
   (haiku vote ×3 and trio → sol moved to exploratory: they largely repeat haiku vote ×5 and
   trio → argon); Bonferroni level changed accordingly (0.05 / 5, 99% intervals); the
   held-out cascade test now also resamples report-half questions, so its interval covers
