@@ -1,7 +1,8 @@
 # Pre-registration: does composition pay on MMLU-Pro?
 
 *composita, OpenMined Ensembles & Routing grant. Written 2026-12-22, before any MMLU-Pro
-answer has been collected. The git commit that adds this file is its timestamp.*
+answer has been collected. The git commit that adds this file is its timestamp; amended
+2026-12-23, still before any MMLU-Pro data (see Amendments before data).*
 
 ## Why
 
@@ -77,25 +78,35 @@ chosen (k, t) is scored on the report half against the report half's frontier.
 
 ## Hypotheses and tests
 
-**Primary (one test).**
-- **H1: the haiku → opus v2 cascade pays on MMLU-Pro.** Statistic: mean held-out gain over the
-  1,000 splits. H1 is supported if the 2.5th percentile of the held-out gains is above 0.
+**Held-out cascade test (used for every cascade below).** For each of the 1,000 splits:
+choose (k, t) on the select half as above; then draw 10 bootstrap resamples (with
+replacement) of the report-half questions and compute, for each, the chosen cascade's gain
+over that resample's single-model frontier. This gives 10,000 held-out gains that reflect
+both the split and the sampling of questions. The estimate is their mean; the interval is
+their percentiles.
 
-**Secondary (7 tests, Bonferroni: each at 0.05 / 7, i.e. the 0.36th percentile of its
-interval must be above 0).** The methods that paid on SeqQA, plus the other two v2 cascades:
-1. flash → argon, v2 cascade (held-out, as H1)
-2. luna → terra, v2 cascade (held-out, as H1)
-3. haiku vote ×5 (gain over the full-N frontier, 10,000 bootstraps over questions)
-4. haiku vote ×3 (as 3)
-5. trio → argon: flash, luna, haiku vote; ask argon unless unanimous (as 3)
-6. trio → sol (as 3)
-7. sol + argon + opus vote (as 3)
+**Bootstrap test (used for votes and trios).** Gain over the full-N single-model frontier,
+10,000 bootstrap resamples of the N questions; estimate on the full N, interval from the
+percentiles.
 
-Votes and trios are averaged over seed subsets exactly as on SeqQA.
+**Primary (one test, no correction).**
+- **H1: the haiku → opus v2 cascade pays on MMLU-Pro.** Held-out cascade test. H1 is
+  supported if the 95% interval is above 0 (2.5th percentile > 0).
 
-**Exploratory.** Everything else (other k, other pairs such as haiku → argon, per-subject
-results, refusal analysis, latency) is reported as exploratory and never as confirming
-anything.
+**Secondary (5 tests, Bonferroni: each at 0.05 / 5, i.e. its 99% interval must be above 0;
+0.5th percentile > 0).** Reported as estimate and 99% interval.
+1. flash → argon, v2 cascade (held-out cascade test)
+2. luna → terra, v2 cascade (held-out cascade test)
+3. haiku vote ×5 (bootstrap test)
+4. trio → argon: flash, luna, haiku vote; ask argon unless unanimous (bootstrap test)
+5. sol + argon + opus vote (bootstrap test)
+
+Votes and trios are averaged over seed subsets exactly as on SeqQA. Bonferroni is used
+rather than Holm so that every decision can be read from its reported interval.
+
+**Exploratory.** Everything else is reported as exploratory and never as confirming
+anything: haiku vote ×3, trio → sol and trio → terra, other k, other pairs such as
+haiku → argon, per-subject results, refusal analysis, latency.
 
 ## How results will be read
 
@@ -110,11 +121,20 @@ anything.
 
 ## Known limitations, stated in advance
 
-- The held-out interval reflects variation across splits of one question sample, not a full
-  confidence interval over new questions.
+- Intervals cover question sampling and (for cascades) the choice of split, but not
+  run-to-run variation of the models.
 - Expensive and frontier models run once (k = 1); their run-to-run variation is not measured.
 - SF does not record which OpenRouter provider served each call.
 - N depends on remaining credit; the minimum of 2,000 questions is fixed.
+
+## Amendments before data
+
+- **2026-12-23** (before any MMLU-Pro answer): secondary family cut from 7 to 5 tests
+  (haiku vote ×3 and trio → sol moved to exploratory: they largely repeat haiku vote ×5 and
+  trio → argon); Bonferroni level changed accordingly (0.05 / 5, 99% intervals); the
+  held-out cascade test now also resamples report-half questions, so its interval covers
+  question sampling, not only the choice of split. Reason: more power per test and a
+  rigorous primary test. No MMLU-Pro data existed when this was decided.
 
 ## Deviations
 
